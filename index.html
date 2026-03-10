@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOOLS PINTAR AFFILIATE | STORY MAKER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #020617;
+            color: #f1f5f9;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #60a5fa, #a855f7, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .glow-button {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 35px rgba(139, 92, 246, 0.7);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-900/50 sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-5xl mx-auto flex flex-col items-center">
+            <h1 class="text-xl md:text-2xl font-black tracking-tighter gradient-text">
+                TOOLS PINTAR AFFILIATE
+            </h1>
+            <p class="text-[10px] tracking-[0.3em] text-slate-500 font-bold uppercase mt-1">
+                Developed by Story Maker
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-10 space-y-8">
+        
+        <!-- Input Section -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Product Info -->
+            <div class="space-y-4">
+                <div class="card-glass p-5 rounded-2xl">
+                    <label class="block text-sm font-bold text-blue-400 mb-2 uppercase tracking-wide">Nama Produk</label>
+                    <input type="text" id="productName" placeholder="Contoh: Vacuum Cleaner Portable" 
+                        class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder:text-slate-600">
+                </div>
+
+                <div class="card-glass p-5 rounded-2xl">
+                    <label class="block text-sm font-bold text-purple-400 mb-2 uppercase tracking-wide">Pilih Background</label>
+                    <select id="bgSelect" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500 text-white mb-2">
+                        <option value="Studio Minimalis">Studio Minimalis</option>
+                        <option value="Taman Aesthetic">Taman Aesthetic</option>
+                        <option value="Ruang Tamu Mewah">Ruang Tamu Mewah</option>
+                        <option value="Jalanan Kota (Urban)">Jalanan Kota (Urban)</option>
+                        <option value="Meja Kerja Kantor">Meja Kerja Kantor</option>
+                    </select>
+                    <input type="text" id="customBg" placeholder="Atau ketik background custom..." 
+                        class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500 text-white placeholder:text-slate-600">
+                </div>
+            </div>
+
+            <!-- Uploads -->
+            <div class="space-y-4">
+                <div class="card-glass p-5 rounded-2xl">
+                    <label class="block text-sm font-bold text-blue-400 mb-2 uppercase tracking-wide">Foto Produk</label>
+                    <div onclick="document.getElementById('fileProduct').click()" 
+                        class="border-2 border-dashed border-slate-700 rounded-xl h-32 flex flex-col items-center justify-center cursor-pointer hover:border-blue-500 transition-colors overflow-hidden" id="previewProduct">
+                        <i class="fas fa-box text-slate-600 text-2xl mb-2"></i>
+                        <span class="text-xs text-slate-500">Klik untuk upload foto produk</span>
+                    </div>
+                    <input type="file" id="fileProduct" class="hidden" accept="image/*" onchange="previewImage(this, 'previewProduct')">
+                </div>
+
+                <div class="card-glass p-5 rounded-2xl">
+                    <label class="block text-sm font-bold text-purple-400 mb-2 uppercase tracking-wide">Model Karakter</label>
+                    <div onclick="document.getElementById('fileModel').click()" 
+                        class="border-2 border-dashed border-slate-700 rounded-xl h-32 flex flex-col items-center justify-center cursor-pointer hover:border-purple-500 transition-colors overflow-hidden" id="previewModel">
+                        <i class="fas fa-user-tie text-slate-600 text-2xl mb-2"></i>
+                        <span class="text-xs text-slate-500">Klik untuk upload foto model</span>
+                    </div>
+                    <input type="file" id="fileModel" class="hidden" accept="image/*" onchange="previewImage(this, 'previewModel')">
+                </div>
+            </div>
+        </div>
+
+        <!-- Generate Button -->
+        <div class="text-center py-6">
+            <button onclick="generateContent()" id="btnGenerate"
+                class="glow-button bg-gradient-to-r from-blue-600 to-purple-600 text-white px-12 py-4 rounded-full font-black text-lg tracking-widest flex items-center gap-3 mx-auto uppercase">
+                <i class="fas fa-wand-magic-sparkles animate-pulse"></i>
+                Generate Now
+            </button>
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultArea" class="hidden space-y-6 animate-pulse">
+            <div class="card-glass rounded-3xl overflow-hidden border border-blue-500/30 shadow-2xl shadow-blue-500/10">
+                <div class="bg-blue-600/20 px-6 py-3 flex justify-between items-center border-b border-blue-500/20">
+                    <span class="font-bold text-blue-300"><i class="fas fa-robot mr-2"></i> AI Image Prompt</span>
+                    <button onclick="copyText('promptText')" class="hover:text-white text-blue-400 transition-colors"><i class="fas fa-copy"></i></button>
+                </div>
+                <div class="p-6">
+                    <p id="promptText" class="text-sm font-mono text-slate-300 italic leading-relaxed"></p>
+                </div>
+            </div>
+
+            <div class="card-glass rounded-3xl overflow-hidden border border-purple-500/30 shadow-2xl shadow-purple-500/10">
+                <div class="bg-purple-600/20 px-6 py-3 flex justify-between items-center border-b border-purple-500/20">
+                    <span class="font-bold text-purple-300"><i class="fas fa-bullhorn mr-2"></i> Marketing Copy</span>
+                    <button onclick="copyText('marketingText')" class="hover:text-white text-purple-400 transition-colors"><i class="fas fa-copy"></i></button>
+                </div>
+                <div class="p-6">
+                    <div id="marketingText" class="text-sm text-slate-300 whitespace-pre-line leading-relaxed"></div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="py-12 border-t border-slate-900 text-center space-y-2">
+        <p class="text-slate-600 text-[10px] tracking-[0.2em] uppercase">© 2024 Story Maker System</p>
+        <p class="text-slate-500 text-[10px]">Alat bantu promosi affiliate otomatis.</p>
+    </footer>
+
+    <script>
+        function previewImage(input, previewId) {
+            const preview = document.getElementById(previewId);
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover">`;
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function generateContent() {
+            const name = document.getElementById('productName').value;
+            const bg = document.getElementById('customBg').value || document.getElementById('bgSelect').value;
+            const btn = document.getElementById('btnGenerate');
+
+            if (!name) {
+                alert("Tolong masukkan nama produk dulu ya!");
+                return;
+            }
+
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Memproses...`;
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const prompt = `Hyper-realistic advertising photography of ${name}, centered composition, featured in a ${bg} setting. High-end lighting, soft shadows, 8k resolution, professional color grading, cinematic atmosphere, shot on Phase One XF, commercial aesthetic.`;
+                
+                const copy = `🚀 *MAU ${name.toUpperCase()} YANG KEREN?* \n\nKenalin nih, solusi terbaru buat kamu! Kenapa harus punya ini?\n\n✅ *KUALITAS PREMIUM*: Bahan terbaik di kelasnya.\n✅ *DESAIN MODERN*: Tampil beda dan tetap fungsional.\n✅ *HARGA TERJANGKAU*: Kualitas bintang 5, harga kaki lima.\n✅ *TERPERCAYA*: Sudah banyak yang membuktikan!\n\nJangan sampai kehabisan, klik link di bio sekarang untuk promo terbatas! 🔥\n\n#${name.replace(/\s+/g, '')} #AffiliateStoryMaker #PromosiProduk`;
+
+                document.getElementById('promptText').innerText = prompt;
+                document.getElementById('marketingText').innerText = copy;
+                
+                const result = document.getElementById('resultArea');
+                result.classList.remove('hidden');
+                result.classList.remove('animate-pulse');
+                
+                btn.innerHTML = `<i class="fas fa-wand-magic-sparkles"></i> Generate Again`;
+                btn.disabled = false;
+
+                window.scrollTo({ top: result.offsetTop - 100, behavior: 'smooth' });
+            }, 1500);
+        }
+
+        function copyText(id) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.createElement('div');
+                toast.className = "fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-6 py-2 rounded-full text-sm font-bold shadow-xl z-[100]";
+                toast.innerText = "✅ Berhasil Disalin!";
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2000);
+            });
+        }
+    </script>
+</body>
+</html>
